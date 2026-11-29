@@ -272,7 +272,7 @@ async function w(e, t) {
 		compression: o
 	};
 }
-async function te(e, t) {
+async function T(e, t) {
 	let n = await e.values(t.entries.get(_.blackLevel));
 	if (n.length === 0) return;
 	let r = await e.values(t.entries.get(_.blackLevelRepeatDim)), i = r[0] ?? 1, a = r[1] ?? 1, o = (e, t) => n[e % i * a + t % a] ?? n[0];
@@ -283,7 +283,7 @@ async function te(e, t) {
 		o(1, 1)
 	];
 }
-async function T(e) {
+async function E(e) {
 	let t = await ee.open(e);
 	if (!t) return null;
 	let n = await t.directories();
@@ -310,7 +310,7 @@ async function T(e) {
 	if (c.length !== 4 || c[0].width * c[0].height > 64e6) return null;
 	let l = c.map((e) => S(e.ifd));
 	if (!l.every((e) => e.every((e, t) => e.tag === l[0][t].tag && e.count === l[0][t].count && e.type === l[0][t].type))) return null;
-	let u = await te(t, c[0].ifd);
+	let u = await T(t, c[0].ifd);
 	return {
 		kind: "frames",
 		littleEndian: t.littleEndian,
@@ -318,40 +318,40 @@ async function T(e) {
 		...u ? { black: u } : {}
 	};
 }
-function E(e, t, n) {
+function D(e, t, n) {
 	let r = S(t.frames[0].ifd), i = S(t.frames[n].ifd), a = r.map((t) => e.slice(t.fieldAt, t.fieldAt + 4));
 	return r.forEach((t, n) => e.copyWithin(t.fieldAt, i[n].fieldAt, i[n].fieldAt + 4)), () => r.forEach((t, n) => e.set(a[n], t.fieldAt));
 }
 //#endregion
 //#region src/decoder.ts
-var D = "pixel-shift", O = [
+var O = "pixel-shift", k = [
 	".pef",
 	".dng",
 	".arq"
-], k = [
+], A = [
 	0,
 	1,
 	1,
 	2
 ];
-function A() {
+function j() {
 	return new DOMException("The decode was no longer needed.", "AbortError");
 }
-function j(e) {
-	if (e.aborted) throw A();
+function M(e) {
+	if (e.aborted) throw j();
 }
-function M(e, t, n) {
+function N(e, t, n) {
 	return !e.fullSize && e.targetEdge !== void 0 && e.targetEdge <= Math.floor(Math.max(t, n) / 2);
 }
-async function ne(e, t) {
+async function te(e, t) {
 	let n = g(e);
-	return await T((e, r) => (t && j(t), n(e, r))) !== null;
+	return await E((e, r) => (t && M(t), n(e, r))) !== null;
 }
-async function re(e, r, i, a) {
+async function ne(e, r, i, a) {
 	let o = new Uint8Array(await r.arrayBuffer());
-	j(a.signal);
+	M(a.signal);
 	let s = [], l = async (t) => {
-		let n = E(o, i, t);
+		let n = D(o, i, t);
 		try {
 			await e.open(o);
 		} finally {
@@ -363,9 +363,9 @@ async function re(e, r, i, a) {
 	if (!await l(0)) return null;
 	let u = c(await e.metadata());
 	if (!u?.cfa) return null;
-	let d = s[0], f = n(d), p = M(a, f.width, f.height);
+	let d = s[0], f = n(d), p = N(a, f.width, f.height);
 	for (let e = 1; e < (p ? 1 : 4); e++) {
-		if (j(a.signal), !await l(e)) return null;
+		if (M(a.signal), !await l(e)) return null;
 		let t = s[e];
 		if (t.rawWidth !== d.rawWidth || t.rawHeight !== d.rawHeight || t.top !== d.top || t.left !== d.left) return null;
 	}
@@ -381,7 +381,7 @@ async function re(e, r, i, a) {
 		binned: p
 	};
 }
-async function ie(e, t, r, i) {
+async function re(e, t, r, i) {
 	await e.open(new Uint8Array(await t.slice(0, r.dataOffset).arrayBuffer()));
 	let a = c(await e.metadata());
 	if (!a) return null;
@@ -394,10 +394,10 @@ async function ie(e, t, r, i) {
 		height: a.height
 	});
 	if (l.width <= 0 || l.height <= 0) return null;
-	let u = M(i, l.width, l.height);
+	let u = N(i, l.width, l.height);
 	return {
 		camera: a,
-		cfa: k,
+		cfa: A,
 		source: {
 			kind: "arq",
 			file: t,
@@ -417,8 +417,8 @@ async function ie(e, t, r, i) {
 		binned: u
 	};
 }
-async function ae(e, t, n) {
-	j(t);
+async function ie(e, t, n) {
+	M(t);
 	let r;
 	try {
 		r = e.libraw();
@@ -430,19 +430,19 @@ async function ae(e, t, n) {
 	try {
 		return await n(r);
 	} catch (e) {
-		throw t.aborted ? A() : e;
+		throw t.aborted ? j() : e;
 	} finally {
 		t.removeEventListener("abort", i), r.dispose();
 	}
 }
-function N(e, t, n) {
+function ae(e, t, n) {
 	async function r(t, r) {
 		if (e.firstFrameOnly) return null;
-		let i = await T(g(t));
+		let i = await E(g(t));
 		if (!i) return null;
-		let a = await ae(n, r.signal, (e) => i.kind === "arq" ? ie(e, t, i, r) : re(e, t, i, r));
+		let a = await ie(n, r.signal, (e) => i.kind === "arq" ? re(e, t, i, r) : ne(e, t, i, r));
 		if (!a) return null;
-		j(r.signal);
+		M(r.signal);
 		let { camera: o, cfa: s, source: c, width: d, height: f, binned: p } = a, m = r.asShotMultipliers ?? o.mul, h = i.kind === "frames" ? i.black : void 0, _ = await n.merge({
 			width: d,
 			height: f,
@@ -472,12 +472,12 @@ function N(e, t, n) {
 		};
 	}
 	return {
-		id: D,
+		id: O,
 		label: "Pixel shift merge",
 		version: t,
-		extensions: O,
+		extensions: k,
 		async accepts(t, n) {
-			return !e.firstFrameOnly && await ne(t, n.signal);
+			return !e.firstFrameOnly && await te(t, n.signal);
 		},
 		async decode(e, t) {
 			try {
@@ -636,11 +636,12 @@ var G = [
 	"arq"
 ], K = "libraw", q = "placedDecoder";
 function oe(e, t) {
-	let n = G.filter((t) => !e[t]?.length);
-	if (n.length === 0) return null;
-	let r = { ...e };
-	for (let e of n) r[e] = [t, K];
-	return r;
+	let n = { ...e }, r = !1;
+	for (let i of G) {
+		let a = e[i] ?? [];
+		a.includes(t) || a[0] === K || (n[i] = a.length === 0 ? [t, K] : [t, ...a], r = !0);
+	}
+	return r ? n : null;
 }
 function se(e, t) {
 	if (e.settings.get(q, !1)) return;
@@ -747,7 +748,7 @@ var de = (e) => ({
 	merge: ue
 }), fe = 400;
 function $(e) {
-	return `1.0.1+${e}`;
+	return `1.0.2+${e}`;
 }
 function pe(e, t = de(e)) {
 	e.registerSettings({
@@ -764,13 +765,13 @@ function pe(e, t = de(e)) {
 	});
 	let n = () => {
 		let n = U((t, n) => e.settings.get(t, n));
-		e.library.registerDecoder(N(n, $(W(n)), t));
+		e.library.registerDecoder(ae(n, $(W(n)), t));
 	};
 	n();
 	let r;
 	e.settings.onChange(() => {
 		clearTimeout(r), r = setTimeout(n, 400);
-	}), se(e, `${P}/${D}`);
+	}), se(e, `${P}/${O}`);
 }
 //#endregion
 export { fe as REREGISTER_DELAY_MS, pe as activate, $ as decoderVersion };

@@ -66,9 +66,16 @@ describe("activate", () => {
 });
 
 describe("withDecoderFirst", () => {
-  it("leaves alone formats the person ordered, and says when there is nothing to do", () => {
-    const full = { pef: ["libraw"], dng: ["libraw"], arq: ["libraw"] };
+  it("leaves alone formats where Safelight's decoder leads or this one is listed, and says when there is nothing to do", () => {
+    const full = { pef: ["libraw"], dng: ["libraw", "demosaic/demosaic"], arq: [FULL_ID, "libraw"] };
     expect(withDecoderFirst(full, FULL_ID)).toBeNull();
     expect(withDecoderFirst({ pef: [] }, FULL_ID)?.pef).toEqual([FULL_ID, "libraw"]);
+  });
+
+  it("goes ahead of another decoder that leads, such as Demosaic's: it reads only pixel-shift files and passes the rest on", () => {
+    const placed = withDecoderFirst({ pef: ["demosaic/demosaic", "libraw"], dng: ["other/dng"] }, FULL_ID);
+    expect(placed?.pef).toEqual([FULL_ID, "demosaic/demosaic", "libraw"]);
+    expect(placed?.dng).toEqual([FULL_ID, "other/dng"]);
+    expect(placed?.arq).toEqual([FULL_ID, "libraw"]);
   });
 });

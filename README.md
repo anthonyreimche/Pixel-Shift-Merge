@@ -17,7 +17,7 @@ Any other PEF, DNG or ARQ is passed on to Safelight's own decoder, so ordinary p
 
 ## Using it
 
-On its first start the extension puts its decoder ahead of Safelight's for PEF, DNG and ARQ in **Preferences ▸ File formats**, unless you've already set an order there. You can move it back down at any time; it won't move itself again. It looks only at a file's header to tell a pixel-shift file from any other, and Safelight remembers the answer, so ordinary PEF and DNG files go straight to Safelight's own decoder and keep their previews and cache as they were.
+On its first start the extension puts its decoder first for PEF, DNG and ARQ in **Preferences ▸ File formats**, unless you've already put Safelight's decoder first there. It also goes ahead of another extension's decoder, such as Demosaic's, which still reads every ordinary file. You can move it back down at any time; it won't move itself again. It looks only at a file's header to tell a pixel-shift file from any other, and Safelight remembers the answer, so ordinary PEF and DNG files go straight to Safelight's own decoder and keep their previews and cache as they were.
 
 The options are in **Preferences ▸ Extensions ▸ Pixel Shift Merge**. They apply to every pixel-shift photo, and a photo open in Develop is decoded again when you change one.
 

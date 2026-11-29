@@ -57,7 +57,7 @@ Global, as a decoder has no per-photo settings. The decoder's `version` carries 
 
 ## Decoder order
 
-On first start the extension puts its decoder ahead of Safelight's for PEF, DNG and ARQ, for formats the person hasn't ordered. The person can move it back in Preferences > File formats; it never touches an order they set.
+On first start the extension puts its decoder first for PEF, DNG and ARQ: a format with no order gets `[pixel-shift, libraw]`, and one whose order another decoder leads (Demosaic's, say) gets it in front, since it answers null for every file but a pixel-shift one. A format whose order puts Safelight's decoder first is left as the person set it. The person can move it back in Preferences > File formats; it never moves itself again.
 
 `accepts` (Safelight 3.2.7) answers from the TIFF directories alone (`isPixelShift`, given up between reads when its signal fires) and from the options (false with Use the first frame only), which are in `version`, so Safelight may remember the answer per file. A file turned down goes to Safelight's decoder with Safelight's own cache keys.
 
