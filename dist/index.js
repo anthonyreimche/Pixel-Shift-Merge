@@ -748,7 +748,7 @@ var de = (e) => ({
 	merge: ue
 }), fe = 400;
 function $(e) {
-	return `1.0.2+${e}`;
+	return `1.1.0+${e}`;
 }
 function pe(e, t = de(e)) {
 	e.registerSettings({

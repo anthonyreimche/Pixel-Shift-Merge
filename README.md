@@ -6,7 +6,7 @@ In pixel-shift mode the camera shoots four frames, moving the sensor by one pixe
 
 Anything that moved between the frames (water, leaves, people, clouds) would show as a coloured ghost in a plain merge. Motion detection finds those areas and fills them from one frame, demosaiced as an ordinary photo is.
 
-Needs Safelight 3.2.7 or later.
+Needs Safelight 3.2.11 or later.
 
 ## What it reads
 
@@ -44,6 +44,10 @@ The merge is a port (see Credits) and was checked against the original on five s
 - Where motion is found, this extension demosaics with RCD where the original uses AMaZE by default, so those areas differ a little.
 
 The colour, white balance and brightness follow Safelight's own decode of the same file, so a pixel-shift photo looks like its first frame does without the extension.
+
+## Languages
+
+From 1.1.0, on Safelight 3.2.11 or newer, Preferences ▸ Pixel Shift Merge follows Safelight's language: English, French, German, Simplified Chinese and Traditional Chinese. The translations are in `locales/`, keyed by the English text. The decoder's name in the decoder list and the reasons a decode failed stay in English.
 
 ## Credits
 
